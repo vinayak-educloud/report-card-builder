@@ -1,32 +1,28 @@
-# Spring Boot Playwright HTML-to-PDF POC
+# Complete Java Spring Boot School ERP PDF Product
 
-A complete, high-performance local POC demonstrating professional corporate HTML-to-PDF generation using **Java 17**, **Spring Boot 3.4.x**, **Thymeleaf**, **Chart.js 4.x**, and **Playwright for Java** (Chromium headless engine).
-
----
-
-## Key Features
-
-- **Multi-Page Corporate PDF Report**: 4-page layout optimized for A4 portrait printing.
-- **Page 1**: Modern cover design with corporate branding, metadata, and high-res image.
-- **Page 2**: Executive summary section, 4 rounded KPI cards (Revenue, Expenses, Net Profit, Growth), and **Marathi Devanagari regional content**.
-- **Page 3**: Interactive Chart.js 4.x graphs (Monthly Revenue Bar Chart & Department Task Stacked Bar Chart).
-- **Page 4**: Professional CSS financial summary and department performance tables with AI observations and recommendations.
-- **Full Devanagari & Marathi Text Support**: Embedded `Noto Sans` and `Noto Sans Devanagari` fonts with full support for conjuncts, matras, and complex glyph shaping (Selectable vector text in PDF, no image conversion).
-- **Chart & Asset Readiness Mechanism**: `window.reportReady` trigger ensures all fonts, images, and charts are fully rendered before Playwright captures the PDF.
-- **AI Integration with Fallback**: Configurable AI service that generates insights when an API key is provided, while seamlessly falling back to pre-built content without requiring any external credentials.
+A high-performance, multi-threaded **Java 17 & Spring Boot 3.4.x** backend microservice for School ERP PDF generation, document management, and report card publishing using **Playwright for Java** (Chromium headless engine).
 
 ---
 
-## Existing Environment Requirements
+## 🚀 Key Advantages Over Single-Threaded Node.js
 
-- **Operating System**: Windows 10 (64-bit)
-- **Java Home**: `C:\Program Files\Amazon Corretto\jdk17.0.14_7` (Java 17)
-- **Maven Home**: `D:\apache-maven-3.8.5`
+- **Native Multithreading & High Throughput**: Built with Spring `@EnableAsync` and `ThreadPoolTaskExecutor` (8 core / 32 max worker threads, 500 queue capacity) for handling concurrent PDF generation requests without blocking HTTP workers.
+- **Thread-Safe Playwright Browser Pool**: Context-isolated Chromium browser context pool that isolates page lifecycles, handles concurrent rendering safely, and automatically cleans up contexts upon completion.
+- **Complete Endpoint Parity**: Fully compatible REST API layer supporting single document generation, server-side data gathering, bulk report card generation, class ID card A4 sheets, document locking, and record history tracking.
+- **Full Devanagari & Marathi Text Support**: Embedded `Noto Sans` and `Noto Sans Devanagari` fonts with full support for conjuncts, matras, and complex glyph shaping (vector selectable text in PDF).
+- **Readiness Signal Mechanism**: Waits for `window.reportReady = true` and `document.fonts.ready` before rendering PDF bytes, ensuring Chart.js graphics and fonts compile completely.
+
+---
+
+## 🛠️ Environment Requirements
+
+- **Java**: Amazon Corretto JDK 17 (`C:\Program Files\Amazon Corretto\jdk17.0.14_7`)
+- **Maven**: Apache Maven 3.8.5 (`D:\apache-maven-3.8.5`)
 - **Port**: `8080`
 
 ---
 
-## Project Structure
+## 📂 Complete Project Structure
 
 ```text
 D:\poc\
@@ -44,11 +40,22 @@ D:\poc\
         │       ├── ReportRequest.java
         │       ├── KpiItem.java
         │       ├── FinancialRow.java
-        │       └── DepartmentRow.java
+        │       ├── DepartmentRow.java
+        │       ├── config/
+        │       │   └── AsyncConfig.java
+        │       ├── dto/
+        │       │   ├── ApiResponse.java
+        │       │   ├── StudentDto.java
+        │       │   ├── PdfGenerationRecordDto.java
+        │       │   └── BulkGenerateRequest.java
+        │       └── service/
+        │           └── PdfGenerationService.java
         └── resources/
             ├── application.properties
             ├── templates/
-            │   └── report.html
+            │   ├── report.html
+            │   ├── report-card-cbse.html
+            │   └── id-card-sheet.html
             └── static/
                 ├── css/
                 │   └── report.css
@@ -64,114 +71,28 @@ D:\poc\
 
 ---
 
-## Windows 10 Execution Guide
-
-### 1. Open Windows Command Prompt (CMD)
+## 🏃 Commands to Build & Run
 
 ```cmd
 cd D:\poc
-```
-
-### 2. Build the Project
-
-```cmd
-"D:\apache-maven-3.8.5\bin\mvn" clean install
-```
-
-### 3. Run the Spring Boot Application
-
-```cmd
+"D:\apache-maven-3.8.5\bin\mvn" clean package -DskipTests
 "D:\apache-maven-3.8.5\bin\mvn" spring-boot:run
-```
-
-*Note: On first run, Playwright will automatically download its lightweight headless Chromium browser binary if it is not already cached locally.*
-
----
-
-## Testing & APIs
-
-The application runs locally at `http://localhost:8080`.
-
-### 1. Preview HTML Report in Browser
-
-Open your browser and navigate to:
-
-```text
-http://localhost:8080/api/report/preview
-```
-
-### 2. Direct PDF Download via GET
-
-Open your browser or enter in address bar:
-
-```text
-http://localhost:8080/api/report/pdf
-```
-
-### 3. Generate Custom PDF via POST JSON API
-
-Use cURL or Postman to trigger PDF generation:
-
-#### **cURL Command (Windows CMD):**
-
-```cmd
-curl -X POST http://localhost:8080/api/report/pdf -H "Content-Type: application/json" -d "{\"title\":\"Q1 Financial & Operational Report\",\"companyName\":\"Apex Technologies\",\"reportPeriod\":\"2026\",\"includeAI\":false,\"includeImage\":true,\"kpis\":[{\"label\":\"Total Revenue\",\"value\":\"₹15,00,000\",\"change\":\"+12%\",\"comparison\":\"vs previous quarter\",\"isPositive\":true},{\"label\":\"Total Expenses\",\"value\":\"₹8,00,000\",\"change\":\"-5%\",\"comparison\":\"vs previous quarter\",\"isPositive\":true},{\"label\":\"Net Profit\",\"value\":\"₹7,00,000\",\"change\":\"+18%\",\"comparison\":\"vs previous quarter\",\"isPositive\":true},{\"label\":\"Growth Rate\",\"value\":\"28.5%\",\"change\":\"+4%\",\"comparison\":\"year-over-year\",\"isPositive\":true}]}" --output report.pdf
-```
-
-#### **Sample JSON Request Body:**
-
-```json
-{
-  "title": "Annual Business Performance Report",
-  "companyName": "ABC Technologies Ltd.",
-  "language": "en",
-  "reportPeriod": "FY 2025 - 2026",
-  "includeAI": false,
-  "includeImage": true,
-  "imageUrl": "/images/report-image.png",
-  "kpis": [
-    {
-      "label": "Total Revenue",
-      "value": "₹10,40,000",
-      "change": "+15.4%",
-      "comparison": "vs previous year",
-      "isPositive": true
-    },
-    {
-      "label": "Total Expenses",
-      "value": "₹5,65,000",
-      "change": "-4.2%",
-      "comparison": "vs previous year",
-      "isPositive": true
-    },
-    {
-      "label": "Net Profit",
-      "value": "₹4,75,000",
-      "change": "+18.0%",
-      "comparison": "vs previous year",
-      "isPositive": true
-    },
-    {
-      "label": "Growth Rate",
-      "value": "24.5%",
-      "change": "+3.1%",
-      "comparison": "quarter-over-quarter",
-      "isPositive": true
-    }
-  ]
-}
 ```
 
 ---
 
-## AI Configuration (Optional)
+## 📡 REST API Endpoints
 
-To enable live AI generation, set environment variables prior to running the app:
-
-```cmd
-set AI_API_KEY=your_openai_api_key_here
-set AI_API_URL=https://api.openai.com/v1/chat/completions
-"D:\apache-maven-3.8.5\bin\mvn" spring-boot:run
-```
-
-If no `AI_API_KEY` is provided, the application automatically uses high-quality sample fallback content in both English and Marathi.
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/pdf-generation/generate-single` | Generate single PDF from client HTML/payload |
+| `POST` | `/api/pdf-generation/generate-single-server` | Generate single Report Card / Certificate server-side |
+| `POST` | `/api/pdf-generation/bulk/generate-by-provider` | Async bulk report card PDF generation |
+| `POST` | `/api/pdf-generation/id-cards/bulk` | Bulk A4 sheet ID card grid generation |
+| `GET`  | `/api/pdf-generation/organization/documents` | Fetch all document generation history |
+| `GET`  | `/api/pdf-generation/type/{type}` | Filter documents by type (`REPORT_CARD`, `ID_CARD`, `LC`) |
+| `POST` | `/api/pdf-generation/toggle-lock` | Toggle lock status on PDF document |
+| `DELETE` | `/api/pdf-generation/{id}` | Delete single PDF record |
+| `POST` | `/api/pdf-generation/bulk-delete` | Delete multiple PDF records |
+| `POST` | `/api/report/pdf` | Corporate 4-page Executive Report with Chart.js & Marathi Devanagari |
+| `GET`  | `/api/report/preview` | HTML Live Browser Preview |

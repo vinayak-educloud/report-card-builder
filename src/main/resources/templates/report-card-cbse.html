@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Academic Report Card</title>
+    <style>
+        @page { size: A4 portrait; margin: 10mm; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; color: #1e293b; margin: 0; padding: 0; }
+        .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 15px; }
+        .school-name { font-size: 20px; font-weight: bold; color: #0f172a; text-transform: uppercase; }
+        .school-sub { font-size: 11px; color: #64748b; margin-top: 4px; }
+        .report-title { font-size: 15px; font-weight: bold; color: #2563eb; margin-top: 10px; text-transform: uppercase; }
+        .student-info { width: 100%; border-collapse: collapse; margin-bottom: 15px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
+        .student-info td { padding: 8px 12px; font-size: 11.5px; border-bottom: 1px solid #e2e8f0; }
+        .student-info td strong { color: #0f172a; }
+        .marks-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .marks-table th { background-color: #0f172a; color: #ffffff; padding: 8px 10px; font-size: 11px; text-transform: uppercase; text-align: left; }
+        .marks-table td { padding: 8px 10px; border-bottom: 1px solid #cbd5e1; font-size: 11.5px; }
+        .marks-table tr:nth-child(even) { background-color: #f8fafc; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .signatures { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; }
+        .sig-box { text-align: center; width: 30%; border-top: 1px dashed #94a3b8; padding-top: 6px; font-weight: bold; color: #334155; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="school-name" th:text="${schoolName}">ABC International Public School</div>
+        <div class="school-sub">Affiliated to CBSE, New Delhi • Academic Session 2025-2026</div>
+        <div class="report-title">ANNUAL PROGRESS REPORT CARD</div>
+    </div>
+
+    <table class="student-info">
+        <tr>
+            <td><strong>Student Name:</strong> <span th:text="${studentName}">Aarav Sharma</span></td>
+            <td><strong>Roll No:</strong> <span th:text="${rollNo}">101</span></td>
+        </tr>
+        <tr>
+            <td><strong>G.R. No:</strong> <span th:text="${grNo}">GR-2025-88</span></td>
+            <td><strong>Class &amp; Div:</strong> <span th:text="${standardName}">Class X - A</span></td>
+        </tr>
+        <tr>
+            <td><strong>Father's Name:</strong> <span th:text="${fatherName}">Rajesh Sharma</span></td>
+            <td><strong>Attendance:</strong> <span th:text="${attendance}">195 / 210 Days (92.8%)</span></td>
+        </tr>
+    </table>
+
+    <table class="marks-table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th class="text-center">Max Marks</th>
+                <th class="text-center">Marks Obtained</th>
+                <th class="text-center">Grade</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>English Language &amp; Lit.</td>
+                <td class="text-center">100</td>
+                <td class="text-center">88</td>
+                <td class="text-center">A1</td>
+                <td>Excellent comprehension</td>
+            </tr>
+            <tr>
+                <td>Mathematics Standard</td>
+                <td class="text-center">100</td>
+                <td class="text-center">92</td>
+                <td class="text-center">A1</td>
+                <td>Outstanding problem solving</td>
+            </tr>
+            <tr>
+                <td>Science &amp; Technology</td>
+                <td class="text-center">100</td>
+                <td class="text-center">85</td>
+                <td class="text-center">A2</td>
+                <td>Very good practical skills</td>
+            </tr>
+            <tr>
+                <td>Social Science</td>
+                <td class="text-center">100</td>
+                <td class="text-center">90</td>
+                <td class="text-center">A1</td>
+                <td>Strong analytical skills</td>
+            </tr>
+            <tr>
+                <td>Marathi Regional Second Lang.</td>
+                <td class="text-center">100</td>
+                <td class="text-center">89</td>
+                <td class="text-center">A1</td>
+                <td>उत्कृष्ट भाषा ज्ञान आणि प्रगती</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="signatures">
+        <div class="sig-box">Class Teacher</div>
+        <div class="sig-box">Parent / Guardian</div>
+        <div class="sig-box">Principal</div>
+    </div>
+</body>
+</html>
